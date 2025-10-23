@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  email     String   @unique
+  name      String
+
+  projects  Project[]
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  name        String
+  companyType String
+
+  ownerId     String
+  owner       User      @relation(fields: [ownerId], references: [id])
+
+  departments Department[]
+}
+
+model Department {
+  id         String     @id @default(cuid())
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  name       String
+  projectId  String
+  project    Project    @relation(fields: [projectId], references: [id])
+  employees  Employee[]
+}
+
+model Employee {
+  id          String     @id @default(cuid())
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  fullName    String
+  role        String?
+  performance Int        @default(0)
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+}

@@ -1,0 +1,24 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Build
+/dist/
+**/dist/
+
+# Env
+.env
+.env.*
+apps/server/.env
+apps/web/.env
+
+# Prisma SQLite
+apps/server/prisma/dev.db
+apps/server/prisma/dev.db-journal
+
+# Logs
+*.log
+logs/
+
+# Vite
+apps/web/.vite/
